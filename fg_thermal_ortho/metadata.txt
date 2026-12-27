@@ -1,0 +1,23 @@
+[general]
+name=FG Thermal Ortho
+qgisMinimumVersion=3.28
+qgisMaximumVersion=4.99
+description=ドローンの可視光写真と熱赤外写真を位置合わせして合成し、オルソ画像から地表面温度ラスタを作成
+about=同一箇所で撮影された可視光写真と熱赤外写真（DJI R-JPEG）を自動でペアにし、位置を合わせて、Metashape・Pix4Dmapper・OpenDroneMap向けの形式で一括出力します。作成したオルソ画像から、表面温度（℃）のラスタと可視光オルソを書き出します。温度の計算には、DJIのサイトから各自で入手したDJI Thermal SDK（Windows / Linux）が必要です。SDKは同梱していません。利用にはライセンスコードが必要で、確認のため forestgeo.info に接続します。位置合わせは forestgeo.info のサーバーで計算し、縮小した白黒画像だけを送ります（撮影位置・日時・温度の値は送りません。計算後に消去します）。 Pairs and aligns DJI visible and thermal (R-JPEG) photos, exports fused images for photogrammetry software, and converts the resulting orthophoto into a surface temperature raster. External dependency: DJI Thermal SDK (not included; download it from the DJI website). A license code is required and is checked online at forestgeo.info. Image alignment runs on the forestgeo.info server: only downscaled grayscale images are sent (no location, time or temperature values) and they are deleted after processing.
+version=3.1.0
+author=Forestgeo.info, Naoki Muroki
+email=naoki.muroki.84@forestgeo.info
+homepage=https://forestgeo.info/
+tracker=https://github.com/naokimuroki/fg_thermal_ortho/issues
+repository=https://github.com/naokimuroki/fg_thermal_ortho
+category=Raster
+icon=icon.png
+tags=drone, thermal, infrared, orthophoto, DJI, Metashape, Pix4D, OpenDroneMap, temperature
+experimental=False
+deprecated=False
+supportsQt6=True
+changelog=3.1.0 重なりの確認で、前後のペアへ順に送れるようにした
+ 3.0.0 位置合わせの計算をサーバーで行う方式に変更
+ 2.2.1 同時に撮った写真の記録位置がずれていてもペアと認識。H30Tの望遠画像（_Z）を案内に追加
+ 2.2.0 ライセンスコードに対応。Metashapeの設定表を作業ごとに整理
+ 2.1.0 Pix4Dmapper・OpenDroneMapに対応
